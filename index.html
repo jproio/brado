@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brado, il gioco di moto da viaggio per Mac</title>
+<meta name="description" content="Carica la moto come un mulo e parti: scogliere, boschi, sedici tornanti fino alla neve. Scarica Brado per Mac. Windows in arrivo.">
+<meta name="theme-color" content="#0c0c0e">
+<meta property="og:title" content="Brado">
+<meta property="og:description" content="Carica la moto come un mulo e parti. Per Mac, presto anche per Windows.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:image" content="https://jproio.github.io/brado/foto/neve.jpg">
+<link rel="icon" href="icona.png">
+<link rel="preload" href="BarlowCondensed-BlackItalic.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:"Barlow";src:url(Barlow-Medium.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:"Barlow";src:url(Barlow-SemiBold.ttf) format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(BarlowCondensed-BlackItalic.ttf) format("truetype");font-weight:900;font-style:italic;font-display:swap}
+:root{--nero:#0c0c0e;--bianco:#fff;--tenue:#c9c9cf;--rosso:#e61a1f;--rosso-t:#ff5a5e;--bordo:clamp(20px,5vw,84px);--esce:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0}
+html{background:var(--nero);color:var(--bianco);scroll-behavior:smooth;-webkit-text-size-adjust:100%;scrollbar-color:#5a5a60 var(--nero)}
+body{font:500 1.125rem/1.55 "Barlow",sans-serif;overflow-x:clip}
+::selection{background:var(--rosso);color:#fff}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:2px}
+a:hover{text-decoration-color:var(--rosso)}
+:focus-visible{outline:3px solid var(--rosso);outline-offset:4px}
+h1,h2,h3{font:italic 900 1rem/.92 "Barlow Condensed",sans-serif;text-wrap:balance;letter-spacing:-.005em}
+h2{font-size:clamp(2.6rem,6.4vw,5.4rem)}
+p{max-width:62ch;text-wrap:pretty}
+
+.apre{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:var(--nero);background:#c3b4c4;overflow:hidden}
+.apre>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:80% 50%}
+.apre .dentro{position:relative;padding:0 var(--bordo) clamp(32px,6vh,72px);width:100%}
+.apre h1{display:flex;align-items:center;gap:.14em;font-size:clamp(5.2rem,17vw,15rem);line-height:.8;margin-left:-.02em}
+.apre h1 i{flex:none;width:.24em;height:.62em;background:var(--rosso);transform:skewX(-14deg)}
+.apre h1 span{animation:entra 1.1s var(--esce) both}
+@keyframes entra{from{transform:translateX(.22em) skewX(-9deg)}to{transform:none}}
+.apre p{font-weight:600;font-size:clamp(1.15rem,1.7vw,1.5rem);line-height:1.35;margin:20px 0 26px;max-width:27em}
+.tasti{display:flex;flex-wrap:wrap;gap:14px}
+.tasto{--c:currentColor;display:inline-flex;align-items:center;min-height:64px;padding:8px 30px;font:italic 900 1.7rem/1 "Barlow Condensed",sans-serif;letter-spacing:.012em;text-decoration:none;position:relative;isolation:isolate;transition:color .25s}
+.tasto::before{content:"";position:absolute;inset:0;z-index:-1;transform:skewX(-14deg);border:3px solid var(--c);transition:background-color .25s,border-color .25s}
+.tasto:hover::before{background:rgb(12 12 14/.14)}
+.tasto.primo{color:#fff}.tasto.primo::before{background:var(--rosso);border-color:var(--rosso)}
+.tasto.primo:hover::before{background:#c51015;border-color:#c51015}
+.tasto:active::before{transform:skewX(-14deg) scale(.98)}
+.tasto[aria-disabled=true]{pointer-events:none}
+.tasto[aria-disabled=true]::before{background:none;border-color:currentColor;border-style:dashed}
+.scuro .tasto:not(.primo):hover::before{background:rgb(255 255 255/.14)}
+
+.salita{position:relative;padding:clamp(80px,14vh,170px) 0 clamp(60px,10vh,120px)}
+.salita>h2,.salita>p{margin-inline:var(--bordo)}
+.salita>p{margin-top:22px;color:var(--tenue)}
+.quota{position:sticky;top:calc(100svh - 118px);z-index:3;height:0;margin-left:var(--bordo);font:italic 900 clamp(2.6rem,5vw,4.4rem)/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;pointer-events:none;text-shadow:0 2px 18px rgb(0 0 0/.7)}
+.quota b{color:var(--rosso-t);font-weight:900}
+.luogo{display:grid;margin-top:clamp(56px,10vh,120px)}
+.luogo figure{position:relative;width:min(100%,1500px)}
+.luogo img{width:100%;aspect-ratio:16/8.4;object-fit:cover;clip-path:polygon(0 0,100% 0,calc(100% - 7vw) 100%,0 100%)}
+.luogo:nth-of-type(even) figure{margin-left:auto}
+.luogo:nth-of-type(even) img{clip-path:polygon(7vw 0,100% 0,100% 100%,0 100%)}
+.luogo figure{width:86vw}
+.luogo figcaption{padding:22px var(--bordo) 0;display:flex;flex-wrap:wrap;gap:6px 34px;align-items:baseline;max-width:1200px}
+.luogo:nth-of-type(even) figcaption{padding-left:calc(7vw + 8px)}
+.luogo h3{font-size:clamp(2rem,3.6vw,3.2rem)}
+.luogo figcaption p{flex:1 1 20em;color:var(--tenue)}
+
+.vita{position:relative;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);background:#fff;color:var(--nero)}
+.vita .testo{padding:clamp(64px,11vh,140px) var(--bordo)}
+.vita dl{margin-top:44px;display:grid;gap:28px}
+.vita dt{font:italic 900 clamp(1.7rem,2.5vw,2.3rem)/1 "Barlow Condensed",sans-serif}
+.vita dd{margin:8px 0 0;max-width:52ch;color:#36363c}
+.vita img{width:100%;height:100%;min-height:340px;object-fit:cover;object-position:50% 50%;clip-path:polygon(7vw 0,100% 0,100% 100%,0 100%)}
+
+.comandi{padding:clamp(80px,14vh,160px) var(--bordo)}
+.comandi .due{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(32px,5vw,80px);margin-top:44px;align-items:start}
+.comandi table{width:100%;border-collapse:collapse}
+.comandi td{padding:10px 0;border-bottom:1px solid #333338;vertical-align:middle}
+.comandi tr:last-child td{border:0}
+.comandi td:first-child{white-space:nowrap;padding-right:20px;width:1%}
+kbd{display:inline-block;min-width:36px;padding:3px 10px;margin-right:4px;border:2px solid #fff;border-radius:7px;font:600 1rem/1.5 "Barlow",sans-serif;text-align:center}
+.comandi .pad{margin-top:22px;color:var(--tenue)}
+
+.scarica{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #333338}
+.scarica h2{grid-column:1/-1;padding:clamp(72px,12vh,140px) var(--bordo) 0}
+.scarica article{padding:40px var(--bordo) clamp(72px,12vh,140px)}
+.scarica article+article{border-left:1px solid #333338}
+.scarica h3{font-size:clamp(2.2rem,4vw,3.4rem);margin-bottom:12px}
+.scarica .tasto{margin:26px 0 30px 8px}
+.scarica p{color:var(--tenue)}
+.presto{align-self:center;font-weight:600;padding:0 .4em}
+.scarica h4{font-weight:600;font-size:1.125rem;margin-bottom:8px}
+.scarica ol{padding-left:1.3em;display:grid;gap:8px;max-width:56ch;color:var(--tenue)}
+.scarica ol b{color:#fff;font-weight:600}
+.scarica ol::marker,.scarica li::marker{color:var(--rosso-t);font-weight:600}
+
+footer{padding:34px var(--bordo) calc(34px + env(safe-area-inset-bottom));border-top:1px solid #333338;display:flex;flex-wrap:wrap;gap:10px 32px;color:var(--tenue);font-size:1rem}
+footer span:first-child{margin-right:auto}
+
+@media (max-width:860px){
+ .apre>img{object-position:74% 50%;height:80%;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}.apre{background:#d3c0d0}
+ .apre .dentro{padding-bottom:28px}
+ .tasto{flex:1 1 auto;justify-content:center;font-size:1.45rem;margin-inline:8px}
+ .luogo figure{width:94vw}.luogo img{aspect-ratio:4/3}
+ .vita{grid-template-columns:1fr}.vita img{order:-1;height:56vw;min-height:0;clip-path:polygon(0 0,100% 0,100% calc(100% - 26px),0 100%)}
+ .comandi .due,.scarica{grid-template-columns:1fr}
+ .scarica article+article{border-left:0;border-top:1px solid #333338}
+ .scarica article{padding-bottom:56px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.apre h1 span{animation:none}.tasto,.tasto::before{transition:none}}
+</style>
+</head>
+<body>
+<header class="apre">
+ <img src="foto/neve.jpg" width="1920" height="1080" alt="Una moto carica di bagagli sale su una strada innevata, con le cime rosa al tramonto" fetchpriority="high">
+ <div class="dentro">
+  <h1><i aria-hidden="true"></i><span>BRADO</span></h1>
+  <p>Hai una moto, una tenda e troppi bagagli. Il valico è lassù e il sole sta calando.</p>
+  <div class="tasti" id="tasti">
+   <a class="tasto primo" data-s="mac" href="https://github.com/jproio/brado/releases/latest/download/Brado-Mac.zip">Scarica per Mac</a>
+   <span class="presto">Windows in arrivo</span>
+  </div>
+ </div>
+</header>
+
+<main class="scuro">
+<section class="salita" id="salita">
+ <h2>Si parte dal mare. Si finisce sopra le nuvole.</h2>
+ <p>Ogni strada ha il suo fondo, il suo tempo e le sue sorprese dietro la curva. Più carichi la moto, più guadagni: ma ogni frenata si allunga.</p>
+ <div class="quota" aria-hidden="true"><span id="quota">5</span> <b>m</b></div>
+ <section class="luogo" data-q="5"><figure><img loading="lazy" src="foto/costa.jpg" width="1920" height="1080" alt="La moto piega su una strada a picco sul mare"><figcaption><h3>Costa</h3><p>Curve continue tra scogliere e macchia, poi quattro tornanti fino alla baia.</p></figcaption></figure></section>
+ <section class="luogo" data-q="805"><figure><img loading="lazy" src="foto/bosco.jpg" width="1920" height="1080" alt="La moto in un bosco fitto, all'alba"><figcaption><h3>Bosco</h3><p>Curve strette sotto abeti e faggi, felci e un ponte di pietra sul torrente.</p></figcaption></figure></section>
+ <section class="luogo" data-q="2350"><figure><img loading="lazy" src="foto/capra.jpg" width="1920" height="1080" alt="La strada innevata della Planities Caprae, chiusa da un muretto di pietra"><figcaption><h3>Planities Caprae</h3><p>Dal fondovalle, sedici tornanti uno sopra l'altro fino alla piana innevata.</p></figcaption></figure></section>
+ <section class="luogo" data-q="4300"><figure><img loading="lazy" src="foto/altopiano.jpg" width="1920" height="1080" alt="Un rettilineo nell'altopiano ocra al tramonto"><figcaption><h3>Altopiano</h3><p>Valli ocra, vento e un lago turchese. Otto tornanti fino al Colle del Vento.</p></figcaption></figure></section>
+</section>
+
+<section class="vita">
+ <div class="testo">
+  <h2>La strada decide il resto</h2>
+  <dl>
+   <div><dt>Quando fa buio, ti accampi</dt><dd>Monti la tenda, accendi il fuoco, scaldi la cena. Fuori gela: come ti prepari decide come ti svegli.</dd></div>
+   <div><dt>Hai bucato? Tocca a te</dt><dd>Ti inginocchi, sblocchi il perno, smonti la ruota e ripari, in prima persona. Catena, freni e batteria compresi.</dd></div>
+   <div><dt>Un garage tutto tuo</dt><dd>Si comincia da un ferro arrugginito trovato in un fienile. Ogni moto ha le sue gomme, le sue sospensioni e i suoi accessori.</dd></div>
+   <div><dt>Solo strada</dt><dd>Niente pubblicità, niente account, niente acquisti con soldi veri.</dd></div>
+  </dl>
+ </div>
+ <img loading="lazy" src="foto/garage.jpg" width="1920" height="1080" alt="Il garage del gioco, con la moto e l'insegna rossa">
+</section>
+
+<section class="comandi">
+ <h2>Tastiera, mouse o controller</h2>
+ <div class="due">
+  <img loading="lazy" src="foto/comandi.jpg" width="1920" height="1080" alt="Una schermata del gioco: accanto a ogni pulsante c'è scritto il tasto da premere">
+  <div>
+   <table>
+    <tr><td><kbd>W</kbd></td><td>Gas, si apre poco a poco</td></tr>
+    <tr><td><kbd>S</kbd></td><td>Freno</td></tr>
+    <tr><td><kbd>A</kbd><kbd>D</kbd></td><td>Piega</td></tr>
+    <tr><td><kbd>Spazio</kbd></td><td>Impenna, insieme al gas</td></tr>
+    <tr><td><kbd>E</kbd></td><td>Sali e scendi dalla moto</td></tr>
+    <tr><td><kbd>C</kbd></td><td>Cambia vista</td></tr>
+    <tr><td><kbd>M</kbd></td><td>Mappa</td></tr>
+    <tr><td><kbd>Esc</kbd></td><td>Pausa e opzioni</td></tr>
+   </table>
+   <p class="pad">Con un controller: grilletto destro gas, sinistro freno, levetta per piegare. Il gioco cambia da solo le scritte sui tasti.</p>
+  </div>
+ </div>
+</section>
+
+<section class="scarica" id="scarica">
+ <h2>Scarica Brado</h2>
+ <article>
+  <h3>Mac</h3>
+  <p>Per i Mac con chip Apple, da M1 in poi, con macOS 13 o più recente. <span data-peso="mac">Da scaricare: circa 1,7 GB.</span></p>
+  <a class="tasto primo" data-s="mac" href="https://github.com/jproio/brado/releases/latest/download/Brado-Mac.zip">Scarica per Mac</a>
+  <div data-guida="mac">
+  <h4>La prima volta</h4>
+  <ol>
+   <li>Apri il file scaricato e trascina <b>Brado</b> nella cartella Applicazioni.</li>
+   <li>Fai doppio clic su Brado. Il Mac avvisa che non conosce chi l'ha fatto: scegli <b>Fine</b>.</li>
+   <li>Vai in <b>Impostazioni di Sistema, Privacy e sicurezza</b>, scorri in basso e premi <b>Apri comunque</b>.</li>
+  </ol>
+  </div>
+ </article>
+ <article>
+  <h3>Windows</h3>
+  <p>In arrivo. Quando è pronta la trovi qui.</p>
+ </article>
+</section>
+</main>
+
+<footer>
+ <span>Brado è un gioco di <a href="https://www.paccalab.com/">Paccalab</a></span>
+ <a href="privacy.html">Privacy</a>
+ <a href="crediti.html">Crediti e licenze</a>
+</footer>
+
+<script>
+// La quota sale insieme alla pagina, da una strada all'altra
+const luoghi = [...document.querySelectorAll(".luogo")], num = document.getElementById("quota"), f = new Intl.NumberFormat("it-IT");
+let attesa = false;
+function sali() {
+  attesa = false;
+  const y = innerHeight * .6, p = luoghi.map(l => ({ y: l.getBoundingClientRect().top, q: +l.dataset.q }));
+  let q = p[0].q;
+  for (let i = 0; i < p.length - 1; i++) {
+    const k = Math.min(1, Math.max(0, (y - p[i].y - innerHeight * .25) / (p[i + 1].y - p[i].y - innerHeight * .25)));
+    q += (p[i + 1].q - p[i].q) * k;
+  }
+  num.textContent = f.format(Math.round(q));
+}
+addEventListener("scroll", () => { if (!attesa) { attesa = true; requestAnimationFrame(sali); } }, { passive: true });
+sali();
+</script>
+</body>
+</html>
